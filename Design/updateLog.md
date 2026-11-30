@@ -1,3 +1,6 @@
+v7_1
+- Sửa lại ảnh CD04
+
 v7_0
 - Thêm 5 Class Diagram
 
