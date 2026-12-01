@@ -1,3 +1,12 @@
+v8_0
+- Các dev đã thống nhất là loại bỏ tính năng timeout 15s của chế chộ Manual, dẫn đến các thay đổi sau:
+    + Yêu cầu chức năng FR-08 sẽ được giữ nguyên trong file nhưng sẽ được note là "ĐÃ BỊ LOẠI BỎ"
+    + Xóa UC8: Tự động trở về AUTO khi không thao tác. Các UC đứng sau sẽ được dồn số lên
+    + Điều chỉnh Sơ đồ Use-case sau khi xóa UC8.
+    + Điểu chỉnh Sequence Diagram của BTN1: chỉnh hàm số 17
+    + Điểu chỉnh Activity Diagram của Mode: loại bỏ 1 đường và chỉnh tên 1 node ("Giữ XANH, bắt đầu đếm 15s" -> "Giữ Xanh")
+    + Điều chỉnh FSM Tổng quát: loại bỏ 1 đường từ Manual đến Auto
+
 v7_1
 - Sửa lại ảnh CD04
 
