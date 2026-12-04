@@ -41,6 +41,7 @@ extern "C" {
 /* [DRIVER] Phat - begin */
 /* [DRIVER] Phat - end */
 /* [FSM] Nguyen - begin */
+#include "fsm_mode.h"
 /* [FSM] Nguyen - end */
 /* USER CODE END Includes */
 

@@ -115,6 +115,7 @@ int main(void)
   /* [DRIVER] Phat - init begin */
   /* [DRIVER] Phat - init end */
   /* [FSM] Nguyen - init begin */
+  FsmMode_Init();        /* INIT: 2 tuyen do, LCD hien ten de tai 3s, LED hien MODE_BOOT */
   /* [FSM] Nguyen - init end */
 
   SCH_Init();
@@ -129,6 +130,7 @@ int main(void)
   /* [DRIVER] Phat - tasks begin */
   /* [DRIVER] Phat - tasks end */
   /* [FSM] Nguyen - tasks begin */
+  SCH_Add_Task(FsmMode_Run,      0,           1);              /* 3 may trang thai        */
   /* [FSM] Nguyen - tasks end */
 
   HAL_TIM_Base_Start_IT(&htim2);   /* bat tick sau khi da them du task */
