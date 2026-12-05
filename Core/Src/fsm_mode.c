@@ -11,7 +11,7 @@ void FsmMode_Init(void) {
 	FsmState_Set(INIT);
 	Traffic_SetBoth(TL_RED, TL_RED);
 	Timer_Set(TIMER_STATE, SPLASH_MS);
-	LED_ShowValue(MODE_BOOT);
+	/* LED_ShowValue(MODE_BOOT); */  /* debug khi khong co LCD */
 }
 
 void FsmMode_Run(void){
@@ -33,7 +33,7 @@ void FsmMode_Run(void){
 	if (mode != last_mode){
 		static const char *name[] = { "BOOT", "AUTO", "MANUAL", "TUNING" };
 		last_mode = mode;
-		LED_ShowValue(mode);
+		/* LED_ShowValue(mode); */  /* debug khi khong co LCD */
 		Log_Printf("[MODE] %s\r\n", name[mode]);
 	}
 }

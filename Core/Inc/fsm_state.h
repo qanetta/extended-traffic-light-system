@@ -30,7 +30,7 @@ typedef enum {
 	TUNE_SAVED           /* hien SAVED, 2 tuyen DO, het 2 s ve auto */
 } SystemState;
 
-/* Che do lon (hien tren LD2 LD1 dang nhi phan) */
+/* Che do lon */
 typedef enum {
 	MODE_BOOT   = 0,
 	MODE_AUTO   = 1,
