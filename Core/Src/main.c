@@ -115,7 +115,7 @@ int main(void)
   /* [DRIVER] Phat - init begin */
   /* [DRIVER] Phat - init end */
   /* [FSM] Nguyen - init begin */
-  FsmMode_Init();        /* INIT: 2 tuyen do, LCD hien ten de tai 3s, LED hien MODE_BOOT */
+  FsmMode_Init();        /* INIT: 2 tuyen do, LCD hien ten de tai 3s */
   /* [FSM] Nguyen - init end */
 
   SCH_Init();
