@@ -34,9 +34,9 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 /* [CORE] Quang - begin */
 #include "scheduler.h"
-#include "task_led_blinking.h"
 #include "software_timer.h"
 #include "traffic_light.h"
+#include "watchdog.h"
 /* [CORE] Quang - end */
 /* [DRIVER] Phat - begin */
 /* [DRIVER] Phat - end */

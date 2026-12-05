@@ -66,8 +66,6 @@ static void MX_IWDG_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 /* [CORE] Quang - funcs begin */
-static void test_wdg_refresh(void){ HAL_IWDG_Refresh(&hiwdg); }
-static void test_one_shot(void){ HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_SET); }
 /* [CORE] Quang - funcs end */
 /* [DRIVER] Phat - funcs begin */
 /* [DRIVER] Phat - funcs end */
@@ -111,6 +109,7 @@ int main(void)
   /* Khoi tao module (HAL_Delay chi duoc dung o day, truoc khi scheduler chay) */
   /* [CORE] Quang - init begin */
   Traffic_Init();        /* 2 tuyen tat */
+  Watchdog_Init();       /* doc va xoa co reset cua IWDG */
   /* [CORE] Quang - init end */
   /* [DRIVER] Phat - init begin */
   /* [DRIVER] Phat - init end */
@@ -123,9 +122,7 @@ int main(void)
   /* Tick = 10 ms. Thu tu them = thu tu chay trong cung 1 tick */
   /* [CORE] Quang - tasks begin */
   SCH_Add_Task(Timer_Run, 0, 1);   /* software timer, 10 ms */
-  SCH_Add_Task(test_wdg_refresh, 0, SCH_MS(100));
-  SCH_Add_Task(ledBlinking, 0, SCH_MS(500));
-  SCH_Add_Task(test_one_shot, SCH_MS(3000), 0);
+  SCH_Add_Task(Watchdog_Refresh, SCH_MS(10), SCH_MS(100));   /* IWDG timeout ~2 s */
   /* [CORE] Quang - tasks end */
   /* [DRIVER] Phat - tasks begin */
   /* [DRIVER] Phat - tasks end */
