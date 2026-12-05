@@ -68,6 +68,14 @@ static void MX_IWDG_Init(void);
 /* [CORE] Quang - funcs begin */
 /* [CORE] Quang - funcs end */
 /* [DRIVER] Phat - funcs begin */
+static void task_dht20_read(void){
+	DHT20_Read();
+}
+
+static void task_dht20_start(void){
+	if (DHT20_Start())
+		SCH_Add_Task(task_dht20_read, SCH_MS(DHT20_MEASURE_MS), 0);
+}
 /* [DRIVER] Phat - funcs end */
 /* [FSM] Nguyen - funcs begin */
 /* [FSM] Nguyen - funcs end */
@@ -112,6 +120,9 @@ int main(void)
   Watchdog_Init();       /* doc va xoa co reset cua IWDG */
   /* [CORE] Quang - init end */
   /* [DRIVER] Phat - init begin */
+  LCD_Init();            /* LCD 1602 I2C, tu do dia chi (bo qua 0x38 cua DHT20) */
+  DHT20_Init();          /* cho >= 100 ms sau cap nguon, kiem tra trang thai hieu chuan */
+  Button_Init();
   /* [DRIVER] Phat - init end */
   /* [FSM] Nguyen - init begin */
   FsmMode_Init();        /* INIT: 2 tuyen do, LCD hien ten de tai 3s */
@@ -125,6 +136,9 @@ int main(void)
   SCH_Add_Task(Watchdog_Refresh, SCH_MS(10), SCH_MS(100));   /* IWDG timeout ~2 s */
   /* [CORE] Quang - tasks end */
   /* [DRIVER] Phat - tasks begin */
+  SCH_Add_Task(Button_Scan,      0,           1);              /* doc nut + chong doi     */
+  SCH_Add_Task(Display_Run,      0,           SCH_MS(50));     /* LCD, ve xen ke 2 dong   */
+  SCH_Add_Task(task_dht20_start, SCH_MS(500), SCH_MS(2000));   /* DHT20 moi 2 s           */
   /* [DRIVER] Phat - tasks end */
   /* [FSM] Nguyen - tasks begin */
   SCH_Add_Task(FsmMode_Run,      0,           1);              /* 3 may trang thai        */
